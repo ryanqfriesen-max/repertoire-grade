@@ -56,6 +56,9 @@ def release_height_in(release_pos_z_ft):
 
 def format_height_ft_in(height_in):
     """Format a height in inches as a feet-and-inches string, e.g. 5'4.9\"."""
+    import math
+    if height_in is None or (isinstance(height_in, float) and math.isnan(height_in)):
+        return "—"
     feet = int(height_in // 12)
     inches = height_in - feet * 12
     return f"{feet}' {inches:.1f}\""
@@ -109,7 +112,9 @@ def summarize_arsenal(df, sort_by='N'):
     pd.DataFrame
         One row per pitch type with summary columns.
     """
-    work = add_display_columns(df)
+    # Drop rows missing any of the physical metrics we need to summarize
+    work = df.dropna(subset=['release_speed', 'pfx_x', 'pfx_z', 'release_pos_z', 'p_throws'])
+    work = add_display_columns(work)
 
     arsenal = work.groupby('pitch_type').agg(
         N=('release_speed', 'count'),
