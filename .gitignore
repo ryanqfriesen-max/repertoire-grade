@@ -1,0 +1,41 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Data files (we'll re-pull from pybaseball, don't commit)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Output files
+outputs/*
+!outputs/.gitkeep
+
+# IDE settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets (in case we ever add API keys)
+.env
+*.key
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
